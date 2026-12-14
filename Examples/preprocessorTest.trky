@@ -1,0 +1,12 @@
+// This is an example of a comment that should be removed
+This is some code
+This code "is a string"
+This code "is a string with // slashes"
+This code "is a string with \" escaped quote"
+This is code // with a comment afterwards that shouldn't exist
+This code \// isn't ending in a comment
+//
+// This is a comment // with another comment // where all should be removed
+\\// This comment should be removed
+\\\// This should not be a comment
+\/\/ This is not a comment, but it looks like one

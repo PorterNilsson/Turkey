@@ -1,0 +1,12 @@
+
+This is some code
+This code "is a string"
+This code "is a string with // slashes"
+This code "is a string with \" escaped quote"
+This is code 
+This code \// isn't ending in a comment
+
+
+\\
+\\\// This should not be a comment
+\/\/ This is not a comment, but it looks like one

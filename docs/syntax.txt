@@ -1,0 +1,2 @@
+Double slash starts a one-line comment.
+Strings use double quotes.
