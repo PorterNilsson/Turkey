@@ -11,7 +11,7 @@ typedef enum {
 int main(void) {
 
     FILE *input = fopen("../../examples/preprocessorTest.trky", "r");
-    FILE *output = fopen("../../examples/preprocessorTestStripped.trky", "w");
+    FILE *output = fopen("../../examples/preprocessorTestPreprocessed.trky", "w");
 
     State state = NORMAL;
     State returnState = NORMAL;
