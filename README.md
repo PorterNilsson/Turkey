@@ -29,7 +29,7 @@ Turkey is an early-stage language project. This repository currently documents i
 Several choices are still exploratory:
 
 - **Closures:** whether to include closures, and what capture and lifetime rules they should follow.
-- **Generics:** whether and how to support parametric types and functions, including their ABI and code-generation model.
+- **Generics:** whether and how to support parametric types and functions, including their ABI and code-generation model. (Probably compile-time meta-programming)
 - **Memory safety:** how much safety should come from ownership rules versus compiler-inserted SafeStack protection.
 - **Strings:** how byte strings, Unicode text, and conversions fit together in the standard library.
 - **Targets and system calls:** which operating systems and architectures to support first, and where Turkey's system-call boundary belongs on each.
