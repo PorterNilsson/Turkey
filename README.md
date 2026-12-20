@@ -6,41 +6,52 @@
 
 <p align="center"><strong>A compiled language built around explicit data, predictable interfaces, and direct control of the machine.</strong></p>
 
-Turkey is an early-stage language project. This repository currently documents its direction; its compiler, syntax, and standard library are not implemented yet. The design is intended to bring together strong static typing, exhaustive data modeling, composition, and a stable native ABI.
+Turkey is an early-stage language project. This repository currently documents its direction; the compiler, syntax, and standard library are not implemented yet. The goal is to bring together strong static typing, exhaustive data modeling, composition, and a stable native ABI.
 
-## Design goals
+## Goals and planned features
 
 - **Static, nominal, strong typing.** Types have declared identities, and type errors are caught during compilation.
 - **Product and sum types.** Structs compose product types; tagged variants represent alternatives. Pattern matching must be exhaustive.
 - **Composition over inheritance.** Turkey has structs and interfaces, with no classes or inheritance. Interfaces are resolved without dynamic dispatch.
 - **No null values.** APIs represent absence and failure with explicit optional and result types.
+- **Predictable grammar parsing.** The language grammar is intended to be regular. Turkey should use its own non-backtracking regex engine to parse it, with a linear-time guarantee in source length for a fixed grammar and no catastrophic backtracking. The grammar and engine are design goals, not implemented features.
 - **Predictable layouts.** Types cannot contain themselves by value; recursive structures use pointers. Integer widths are explicit (`uint8` and wider practical sizes), and the primitive unit of text and binary data is `byte`, not `char`.
 - **Immutable strings.** Strings are immutable byte sequences. Their encoding and text-processing conventions remain to be specified.
 - **Native compilation.** Turkey programs compile to native code and aim to provide a stable ABI, static and shared libraries, and compiler IR alongside libraries for link-time optimization and cross-library inlining.
 - **Explicit runtime boundary.** Turkey aims to own the final call path to the system-call interface, through an operating-system library or direct Linux calls where appropriate.
 - **Separate data and call stacks.** The runtime and compiler are intended to keep program data and call frames on distinct stacks.
 - **Memory safety.** The preferred direction is an ownership model that prevents invalid memory access. SafeStack, using a software-managed safe stack rather than a hardware shadow stack, is also being considered as a default hardening measure for programs and libraries.
-- **Fixed-address code by default.** The current goal is non-PIE output, which avoids address randomization for program code. Platform behavior and security trade-offs need to be resolved as the target model is specified.
+- **Fixed-address code by default.** The current goal is non-PIE output. Platform behavior and security trade-offs need to be resolved as the target model is specified.
 - **Batteries-included standard library.** Common functionality should ship with the language, with a coherent, stable foundation for applications.
 - **Self-hosting, eventually.** The long-term goal is to implement the compiler in Turkey once the language is mature enough.
+
+## Roadmap
+
+The project is still defining the language, so this roadmap describes the intended order of work rather than committed release dates:
+
+1. Specify the core syntax and constrain the grammar to a regular grammar.
+2. Design and implement Turkey's regex engine for grammar parsing, choosing a non-backtracking approach with documented complexity guarantees.
+3. Build the compiler front end around that parser, then add type checking and native code generation.
+4. Develop the runtime and standard library, and evaluate the ABI and target platform choices.
+5. Consider self-hosting once the language and toolchain are mature.
 
 ## Open design questions
 
 Several choices are still exploratory:
 
 - **Closures:** whether to include closures, and what capture and lifetime rules they should follow.
-- **Generics:** whether and how to support parametric types and functions, including their ABI and code-generation model. (Probably compile-time meta-programming)
+- **Generics:** whether and how to support parametric types and functions, including their ABI and code-generation model. Compile-time meta-programming is one possibility.
 - **Memory safety:** how much safety should come from ownership rules versus compiler-inserted SafeStack protection.
 - **Strings:** how byte strings, Unicode text, and conversions fit together in the standard library.
 - **Targets and system calls:** which operating systems and architectures to support first, and where Turkey's system-call boundary belongs on each.
 - **ABI and IR:** how to define a stable ABI and distribute IR so separately built libraries can participate in LTO.
 
-These are design topics, not promises of existing functionality.
+These remain open design topics, not implemented functionality.
 
 ## Project status
 
-Turkey is at the language-design stage. There is no compiler, build system, executable example, or standard library in this repository yet. As those pieces take shape, this README will be updated to distinguish working features from planned ones.
+Turkey is at the language-design stage. There is no compiler, build system, executable example, or standard library in this repository yet. The goals and roadmap above describe intended work, not working features.
 
 ## Contributing
 
-There is not yet a contribution workflow or implementation to build. For now, useful contributions include design discussion, terminology, and examples that clarify the goals above.
+There is no implementation or contribution workflow to build yet. Useful contributions include design discussion, terminology, and examples that clarify the goals above.
