@@ -43,6 +43,8 @@ standard_library/
 
 `import standard_library/input_output` imports the `input_output` module and its own public declarations. It does not expose the `print` or `file` child modules. A program that needs one of those imports it directly, for example `import standard_library/input_output/print`. Source files such as `print.trky` organize a module's implementation; they are not themselves import targets.
 
+Modules define their own short alias, which is used consistently by importing code. Importers do not choose aliases with an `as` clause. For example, the module at `standard_library/input_output` could define the short name `io`; importing that path then makes the module available as `io`, so calls use `io.print(...)`. The declaration syntax and rules for alias collisions remain to be specified.
+
 The standard library uses unquoted module paths. Project-local modules and external dependencies use quoted paths rooted at the project root, for example `import "src/rendering"` or `import "vendor/image_tools"`. Relative paths are not resolved from the importing file's directory, so moving a source file does not silently change what its imports mean.
 
 Projects will have a root manifest, tentatively named `Turkey.toml`, to identify the project root and declare project metadata and external dependencies. The manifest format and dependency fields are not specified yet. The import path remains an explicit project-root path rather than an implicit package-name lookup.
@@ -67,7 +69,7 @@ Several choices are still exploratory:
 - **Strings:** how byte strings, Unicode text, and conversions fit together in the standard library.
 - **Targets and system calls:** which operating systems and architectures to support first, and where Turkey's system-call boundary belongs on each.
 - **ABI and IR:** how to define a stable ABI and distribute IR so separately built libraries can participate in LTO.
-- **Module details:** the root manifest format, dependency declarations, and visibility rules between parent and child modules.
+- **Module details:** the root manifest format, dependency declarations, visibility rules between parent and child modules, module alias declarations, and alias collision rules.
 
 These remain open design topics, not implemented functionality.
 
