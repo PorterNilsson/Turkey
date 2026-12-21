@@ -45,20 +45,40 @@ standard_library/
 
 Modules define their own qualified alias, which is used consistently by importing code. Imports spell the alias in parentheses, and the compiler requires it to match the module's declared alias. For example, the module at `standard_library/input_output` could declare `module std.io`; importing it would be written `import standard_library/input_output (std.io)`. The compiler rejects a mismatched alias such as `import standard_library/input_output (std.input_output)`. Calls then use `std.io.print(...)`. Qualified aliases allow modules to share a final component such as `io` while keeping their full names distinct.
 
-Turkey uses PascalCase for type names and sum-type variants. For example, a process module could define `std.process.ExitCode` with variants `Success`, `Failure`, and `Other(uint32)`. Functions and variables use lower camelCase. The program entry point has an explicit return type; its argument type is still being designed. An illustrative signature is:
+Turkey uses PascalCase for type names and sum-type variants. For example, a process module could define `std.process.ExitCode` with variants `Success`, `Failure`, and `Other(uint32)`. Functions and variables use lower camelCase. The program entry point has an explicit return type; a proposed signature is:
 
 ```text
 import standard_library/input_output (std.io)
 import standard_library/process (std.process)
 
-function main(arguments: Arguments) returns std.process.ExitCode {
+function main(arguments: Array<StringView>) returns std.process.ExitCode {
     std.io.print("Hello, World!")
 
     return std.process.ExitCode.Success
 }
 ```
 
-`Arguments` is a placeholder for the command-line argument type, which remains undecided along with string semantics. The source-level `ExitCode` value is mapped to an operating-system process status by the runtime when `main` returns. The mapping for success, failure, and numeric codes remains to be specified.
+The proposed argument type is an array of `StringView`s. The runtime owns the argument bytes and keeps them valid for the duration of `main`; the views let the program read each argument without copying it. Mutability of the array container is a separate choice from the read-only nature of each string view. The source-level `ExitCode` value is mapped to an operating-system process status by the runtime when `main` returns. The mapping for success, failure, and numeric codes remains to be specified.
+
+### Strings and borrowed views
+
+`String` is intended to own its bytes and be mutable. Its storage can be built on an owned byte array. `StringView` is a user-facing type that holds a read-only pointer to the first byte and a length; it does not own or copy those bytes. A view can represent all of a string or a selected range. The compiler tracks which source keeps the bytes alive, so a view cannot outlive that source.
+
+The lifetime is part of the view type, written conceptually as `StringView<Lifetime>`. A function returning a view states its relationship to an input in its type:
+
+```text
+function first_word<Lifetime>(text: StringView<Lifetime>) returns StringView<Lifetime>
+```
+
+At a call site, `->(message)` explicitly ties the resulting view to `message`, without requiring a lifetime block or borrow marker on the call itself:
+
+```text
+let message: String = String.from("hello world")
+let word: StringView ->(message) = first_word(message.view())
+std.io.print(word)
+```
+
+The compiler rejects using `word` after `message` is no longer alive. Exact lifetime type and annotation syntax, string encoding, and byte-versus-text indexing rules remain to be specified.
 
 The standard library uses unquoted module paths. Project-local modules and external dependencies use quoted paths rooted at the project root, for example `import "src/rendering"` or `import "vendor/image_tools"`. Relative paths are not resolved from the importing file's directory, so moving a source file does not silently change what its imports mean.
 
@@ -82,6 +102,7 @@ Several choices are still exploratory:
 - **Generics:** whether and how to support parametric types and functions, including their ABI and code-generation model. Compile-time meta-programming is one possibility.
 - **Memory safety:** how much safety should come from ownership rules versus compiler-inserted SafeStack protection.
 - **Strings:** how byte strings, Unicode text, and conversions fit together in the standard library.
+- **Borrowed views:** the precise lifetime type syntax and rules for constructing, returning, and storing views.
 - **Targets and system calls:** which operating systems and architectures to support first, and where Turkey's system-call boundary belongs on each.
 - **ABI and IR:** how to define a stable ABI and distribute IR so separately built libraries can participate in LTO.
 - **Module details:** the root manifest format, dependency declarations, visibility rules between parent and child modules, module alias declarations, and alias collision rules.
