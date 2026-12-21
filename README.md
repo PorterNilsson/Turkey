@@ -43,7 +43,7 @@ standard_library/
 
 `import standard_library/input_output` imports the `input_output` module and its own public declarations. It does not expose the `print` or `file` child modules. A program that needs one of those imports it directly, for example `import standard_library/input_output/print`. Source files such as `print.trky` organize a module's implementation; they are not themselves import targets.
 
-Modules define their own short alias, which is used consistently by importing code. Importers do not choose aliases with an `as` clause. For example, the module at `standard_library/input_output` could define the short name `io`; importing that path then makes the module available as `io`, so calls use `io.print(...)`. The declaration syntax and rules for alias collisions remain to be specified.
+Modules define their own short alias, which is used consistently by importing code. Imports spell the alias with an `as` clause, and the compiler requires it to match the module's declared short name. For example, the module at `standard_library/input_output` could declare `module io`; importing it would be written `import standard_library/input_output as io`. The compiler rejects a mismatched alias such as `import standard_library/input_output as input_output`. Calls then use `io.print(...)`. This keeps the alias explicit at the import site while preventing each importer from choosing a different name.
 
 The standard library uses unquoted module paths. Project-local modules and external dependencies use quoted paths rooted at the project root, for example `import "src/rendering"` or `import "vendor/image_tools"`. Relative paths are not resolved from the importing file's directory, so moving a source file does not silently change what its imports mean.
 
