@@ -45,6 +45,21 @@ standard_library/
 
 Modules define their own qualified alias, which is used consistently by importing code. Imports spell the alias in parentheses, and the compiler requires it to match the module's declared alias. For example, the module at `standard_library/input_output` could declare `module std.io`; importing it would be written `import standard_library/input_output (std.io)`. The compiler rejects a mismatched alias such as `import standard_library/input_output (std.input_output)`. Calls then use `std.io.print(...)`. Qualified aliases allow modules to share a final component such as `io` while keeping their full names distinct.
 
+Turkey uses PascalCase for type names and sum-type variants. For example, a process module could define `std.process.ExitCode` with variants `Success`, `Failure`, and `Other(uint32)`. Functions and variables use lower camelCase. The program entry point has an explicit return type; its argument type is still being designed. An illustrative signature is:
+
+```text
+import standard_library/input_output (std.io)
+import standard_library/process (std.process)
+
+function main(arguments: Arguments) returns std.process.ExitCode {
+    std.io.print("Hello, World!")
+
+    return std.process.ExitCode.Success
+}
+```
+
+`Arguments` is a placeholder for the command-line argument type, which remains undecided along with string semantics. The source-level `ExitCode` value is mapped to an operating-system process status by the runtime when `main` returns. The mapping for success, failure, and numeric codes remains to be specified.
+
 The standard library uses unquoted module paths. Project-local modules and external dependencies use quoted paths rooted at the project root, for example `import "src/rendering"` or `import "vendor/image_tools"`. Relative paths are not resolved from the importing file's directory, so moving a source file does not silently change what its imports mean.
 
 Projects will have a root manifest, tentatively named `Turkey.toml`, to identify the project root and declare project metadata and external dependencies. The manifest format and dependency fields are not specified yet. The import path remains an explicit project-root path rather than an implicit package-name lookup.
