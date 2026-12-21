@@ -51,14 +51,14 @@ Turkey uses PascalCase for type names and sum-type variants. For example, a proc
 import standard_library/input_output (std.io)
 import standard_library/process (std.process)
 
-function main(arguments: Array<StringView>) returns std.process.ExitCode {
+function main(arguments: Arguments) returns std.process.ExitCode {
     std.io.print("Hello, World!")
 
     return std.process.ExitCode.Success
 }
 ```
 
-The proposed argument type is an array of `StringView`s. The runtime owns the argument bytes and keeps them valid for the duration of `main`; the views let the program read each argument without copying it. Mutability of the array container is a separate choice from the read-only nature of each string view. The source-level `ExitCode` value is mapped to an operating-system process status by the runtime when `main` returns. The mapping for success, failure, and numeric codes remains to be specified.
+`Arguments` is a placeholder for the command-line argument type, which remains undecided. The source-level `ExitCode` value is mapped to an operating-system process status by the runtime when `main` returns. The mapping for success, failure, and numeric codes remains to be specified.
 
 ### Strings and borrowed views
 
