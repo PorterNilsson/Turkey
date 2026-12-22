@@ -1,0 +1,4 @@
+module std.collections
+
+// Array<T> is intended to be an owned, contiguous, growable collection.
+// Its storage implementation depends on Turkey's allocator and ownership APIs.

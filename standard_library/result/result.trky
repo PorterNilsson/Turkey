@@ -1,0 +1,7 @@
+module std.result
+
+export struct Unit {}
+
+export type Result<SuccessValue, ErrorValue> =
+    | Success(SuccessValue)
+    | Failure(ErrorValue)

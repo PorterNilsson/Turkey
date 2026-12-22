@@ -1,0 +1,18 @@
+import standard_library/collections (std.collections)
+import standard_library/input_output (std.io)
+import standard_library/process (std.process)
+import standard_library/result (std.result)
+import standard_library/string (std.string)
+
+function main<Lifetime>(
+    arguments: std.collections.Array<std.string.StringView<Lifetime>>
+) returns std.process.ExitCode {
+    match std.io.print("Hello, World!") {
+        case std.result.Result.Success(_) {
+            return std.process.ExitCode.Success
+        }
+        case std.result.Result.Failure(_) {
+            return std.process.ExitCode.Failure
+        }
+    }
+}

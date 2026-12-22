@@ -1,0 +1,6 @@
+module std.string
+
+export struct StringView<Lifetime> {
+    first: referenced Byte<Lifetime>
+    length: uint64
+}

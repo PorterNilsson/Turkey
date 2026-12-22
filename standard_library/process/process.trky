@@ -1,0 +1,6 @@
+module std.process
+
+export type ExitCode =
+    | Success
+    | Failure
+    | Other(uint32)

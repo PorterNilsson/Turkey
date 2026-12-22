@@ -1,0 +1,14 @@
+module std.io
+
+import standard_library/result (std.result)
+import standard_library/string (std.string)
+
+export struct IoError {
+    code: uint32
+}
+
+export function print<Lifetime>(
+    text: std.string.StringView<Lifetime>
+) returns std.result.Result<std.result.Unit, IoError> {
+    // The stdout write implementation requires a compiler/runtime output primitive.
+}
